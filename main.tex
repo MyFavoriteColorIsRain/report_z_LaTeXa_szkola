@@ -1,0 +1,161 @@
+\documentclass[12pt, a4paper]{report}
+
+% ---------------- PREAMBUŁA ----------------
+
+% Obsługa języka polskiego
+\usepackage[polish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% Pakiety do grafik i tabel
+\usepackage{graphicx} % Obsługa obrazków
+\usepackage{float}    % Lepsze pozycjonowanie elementów
+\usepackage{array}    % Rozszerzone opcje tabel
+
+% Pakiet do nagłówków i stopek
+\usepackage{fancyhdr}
+
+% Pakiet do aktywnych linków (spis treści, bibliografia, linki www)
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=magenta,      
+    urlcolor=blue,
+    citecolor=blue,
+}
+
+% Konfiguracja nagłówka i stopki
+\pagestyle{fancy}
+\fancyhf{} % Wyczyść domyślne ustawienia
+\fancyhead[L]{\leftmark} % Lewa strona nagłówka: Tytuł rozdziału
+\fancyhead[R]{Kacper Blicharski} % Prawa strona nagłówka: Autor (WYMÓG)
+\fancyfoot[C]{\thepage} % Środek stopki: Numer strony
+
+% Dane do strony tytułowej
+\title{Wdrożenie technologii LaTeX w tworzeniu dokumentacji technicznej}
+\author{Kacper Blicharski}
+\date{\today} % Data powstania dokumentu (WYMÓG: data automatyczna dzisiejsza)
+
+% ---------------- TREŚĆ DOKUMENTU ----------------
+
+\begin{document}
+
+% 1. Strona tytułowa (WYMÓG)
+\maketitle
+
+% 2. Streszczenie (WYMÓG)
+\begin{abstract}
+Niniejszy dokument stanowi przykładowy raport przygotowany w systemie składu tekstu \LaTeX. Celem pracy jest zaprezentowanie możliwości formatowania tekstu, tworzenia struktur listowych, tabelarycznych oraz dołączania grafik. Dokument został przygotowany jako zadanie zaliczeniowe, demonstrujące umiejętność tworzenia złożonych struktur dokumentowych.
+\end{abstract}
+
+% 3. Spis treści (WYMÓG)
+\tableofcontents
+\newpage
+
+% ROZDZIAŁ 1
+\chapter{Wstęp teoretyczny}
+
+System \LaTeX\ jest standardem w dziedzinie publikacji naukowych i technicznych. Pozwala on na precyzyjną kontrolę nad wyglądem dokumentu oraz automatyzację wielu procesów, takich jak numerowanie rozdziałów czy generowanie spisu treści \cite{knuth1984}.
+
+\section{Podstawowe funkcjonalności}
+W tej sekcji przedstawiono listy, które są wymagane w specyfikacji zadania.
+
+% Lista nienumerowana (WYMÓG)
+\subsection{Zalety stosowania systemu}
+Do głównych zalet należą:
+\begin{itemize}
+    \item Wysoka jakość typograficzna tekstu.
+    \item Łatwość tworzenia skomplikowanych wzorów matematycznych.
+    \item Stabilność działania na dużych dokumentach.
+    \item Dostępność darmowego oprogramowania.
+\end{itemize}
+
+% Lista numerowana (WYMÓG)
+\subsection{Etapy kompilacji dokumentu}
+Proces tworzenia pliku PDF składa się z następujących kroków:
+\begin{enumerate}
+    \item Napisanie kodu źródłowego w pliku .tex.
+    \item Kompilacja (np. za pomocą pdflatex).
+    \item Opcjonalne uruchomienie BibTeXa dla bibliografii.
+    \item Ponowna kompilacja w celu aktualizacji odnośników.
+\end{enumerate}
+
+% ROZDZIAŁ 2
+\chapter{Analiza i wizualizacja danych}
+
+W tym rozdziale zaprezentowane zostaną elementy graficzne oraz tabelaryczne, zgodnie z wymogami zadania. Jak zauważa Lamport, czytelność danych jest kluczowa dla odbioru pracy \cite{lamport1994}.
+
+\section{Tabele w dokumencie}
+
+Poniższa tabela przedstawia porównanie popularnych edytorów tekstu.
+
+% Tabela (WYMÓG)
+\begin{table}[H]
+    \centering
+    \caption{Porównanie edytorów LaTeX}
+    \label{tab:edytory}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \textbf{Nazwa edytora} & \textbf{Platforma} & \textbf{Typ licencji} \\
+        \hline
+        Overleaf & Przeglądarka & Freemium \\
+        \hline
+        TeXShop & macOS & Open Source \\
+        \hline
+        TeXworks & Windows/Linux/macOS & Open Source \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{Grafika w dokumencie}
+
+System \LaTeX\ świetnie radzi sobie z obsługą grafik wektorowych i rastrowych. Poniżej znajduje się przykładowa ilustracja.
+
+% Ilustracja (WYMÓG)
+\begin{figure}[H]
+    \centering
+    % Pamiętaj, aby plik obrazek.jpg był w folderze z projektem!
+    % Możesz użyć 'example-image' jeśli masz pakiet mwe, lub własny plik.
+    \includegraphics[width=0.6\textwidth]{obrazek.png} 
+    \caption{Przykładowa ilustracja do zadania - logo LaTeXa}
+    \label{fig:przyklad}
+\end{figure}
+
+% ROZDZIAŁ 3 - WNIOSKI (z uzasadnieniem wyboru klasy i linkiem)
+\chapter{Wnioski}
+
+\section{Uzasadnienie wyboru klasy dokumentu}
+Do wykonania niniejszego zadania wykorzystano klasę \texttt{report}. Wybór ten został podyktowany następującymi przesłankami:
+\begin{itemize}
+    \item Klasa \texttt{report} natywnie wspiera podział na rozdziały (komenda \texttt{\textbackslash chapter}), co było wymagane w poleceniu ("dokument złożony z kilku rozdziałów").
+    \item Klasa \texttt{article} nie posiada rozdziałów najwyższego rzędu, a klasa \texttt{book} jest przeznaczona do znacznie obszerniejszych publikacji (wprowadza np. domyślnie puste strony, aby rozdziały zaczynały się po prawej stronie), co w przypadku krótkiego zadania byłoby nieuzasadnione.
+    \item \texttt{report} idealnie nadaje się do prac dyplomowych i raportów technicznych, zachowując przejrzystą strukturę.
+\end{itemize}
+
+\section{Dostęp do źródeł}
+Źródła całego dokumentu zostały umieszczone w systemie kontroli wersji.
+Link do repozytorium git:
+\begin{center}
+    \url{https://github.com/MyFavoriteColorIsRain/report_z_LaTeXa_szkola.git}
+\end{center}
+
+% Bibliografia (WYMÓG - użyta przez cytowania w tekście)
+\begin{thebibliography}{9}
+
+\bibitem{knuth1984}
+  Donald E. Knuth,
+  \textit{The TeXbook},
+  Addison-Wesley, Reading, Massachusetts,
+  1984.
+
+\bibitem{lamport1994}
+  Leslie Lamport,
+  \textit{LaTeX: A Document Preparation System},
+  Addison-Wesley Professional,
+  2nd Edition,
+  1994.
+
+\end{thebibliography}
+
+\end{document}
